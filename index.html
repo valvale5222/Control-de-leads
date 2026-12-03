@@ -2570,7 +2570,11 @@
   .rsw-card.is-recien{animation:rswAterriza 1.3s var(--ease) 1;}
   /* Card ejecutiva: # grande a la izquierda; cliente/proyecto; importe y
      fecha cliente al pie. Sin detalle de tareas (eso vive en el modal). */
-  .rsw-card{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding:11px 13px 11px 11px;}
+  /* Sin número de secuencia: el ID del lead encabeza la tarjeta (.rsw-id-lead). */
+  .rsw-card{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;align-items:start;padding:11px 13px 11px 13px;}
+  .rsw-id.rsw-id-lead{font-weight:700;font-size:13.5px;color:var(--ink);letter-spacing:-.01em;}
+  .rsw-card.pri-1 .rsw-id-lead{color:var(--p1);}
+  .rsw-card.pri-2 .rsw-id-lead{color:var(--p2);}
   .rsw-seq{
     min-width:30px;padding-top:1px;text-align:right;
     font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:24px;line-height:1;letter-spacing:-.02em;
@@ -4313,7 +4317,7 @@
     .rsw-col.is-abriendo .rsw-col-body{animation:rswEntrada var(--dur-3) var(--ease-emphasized) both;}
     /* Card compacta: menos alto, misma lectura. */
     .rsw-col-body{gap:6px;padding:0 6px 6px;}
-    .rsw-card{gap:10px;padding:8px 10px 8px 8px;border-radius:9px;}
+    .rsw-card{gap:10px;padding:8px 10px;border-radius:9px;}
     .rsw-seq{min-width:26px;font-size:20px;}
     .rsw-seq-hash{font-size:11.5px;vertical-align:3px;}
     .rsw-cliente{font-size:14.5px;}
@@ -13864,9 +13868,8 @@ function rsCardHtml(o, n, filters){
   return `<div class="rsw-card${cls}" data-id="${o.id}" draggable="true" tabindex="0"
       ondragstart="rsCardDragStart(event,${o.id})" ondragend="rsCardDragEnd(event)"
       onclick="openRSDetailDrawer(${o.id})" onkeydown="if(event.key==='Enter'){event.preventDefault();openRSDetailDrawer(${o.id});}">
-    <span class="rsw-seq" aria-label="Secuencia semanal ${n}"><span class="rsw-seq-hash">#</span>${n}</span>
     <div class="rsw-main">
-      <div class="rsw-l1"><span class="rsw-cliente">${escAttr(o.cliente)}</span><span class="rsw-id">ID ${o.id}</span>${bloq ? `<span class="rsw-lock" title="${escAttr(bloqT ? 'Bloqueada: ' + (bloqT.nombre || 'Tarea') + ' · ' + textoBloqueo(bloqT) : 'Bloqueado: tiene una tarea bloqueada')}" aria-label="Bloqueado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>` : ''}${senal ? `<span class="rsw-senal" title="${senal}" aria-label="${senal}"></span>` : ''}</div>
+      <div class="rsw-l1"><span class="rsw-id rsw-id-lead" title="ID de lead">ID ${o.id}</span><span class="rsw-cliente">${escAttr(o.cliente)}</span>${bloq ? `<span class="rsw-lock" title="${escAttr(bloqT ? 'Bloqueada: ' + (bloqT.nombre || 'Tarea') + ' · ' + textoBloqueo(bloqT) : 'Bloqueado: tiene una tarea bloqueada')}" aria-label="Bloqueado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>` : ''}${senal ? `<span class="rsw-senal" title="${senal}" aria-label="${senal}"></span>` : ''}</div>
       <div class="rsw-proyecto" title="${escAttr(o.proyecto || '')}">${escAttr(o.proyecto || '—')}</div>
       ${bloqT ? `<div class="rsw-motivo" title="${escAttr(textoBloqueo(bloqT))}">${escAttr((bloqT.nombre || 'Tarea') + ' · ' + motivoBloqueo(bloqT))}</div>` : ''}
       <div class="rsw-pie"><span class="rsw-importe">${formatMoneda(o.importe)}${importeRefHtml(o)}${altCotizacionesHtml(o)}</span><span class="rsw-fc${feTone}" title="${escAttr(feTitle)}"><span class="rsw-fc-k">Entrega</span>${proxEnt ? formatFechaCorta(proxEnt.fechaEntrega) : '—'}</span></div>
