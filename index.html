@@ -3579,6 +3579,112 @@
   @media (max-width:1000px){ .fx-info-grid{grid-template-columns:minmax(0,1fr);} }
   .fx-card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px 16px;}
   .fx-card-title{margin:0 0 12px;font-size:10.5px;font-weight:700;color:var(--teal-deep);text-transform:uppercase;letter-spacing:.08em;}
+  /* ---------- Importe referencial ---------- */
+  .imp-ref{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:var(--radius-pill);background:var(--warn-bg);color:var(--warn);
+    font-family:'Inter',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;vertical-align:middle;white-space:nowrap;}
+  .imp-ref[hidden]{display:none;}
+  td.go-c-imp .imp-ref{margin-left:0;margin-top:2px;}
+  .fx-imp-ref-row{display:flex;align-items:center;gap:8px;margin-top:6px;min-height:22px;}
+  .ficha-box .ficha-body .fx-imp-ref{
+    font-family:'Inter',sans-serif;font-size:11px;font-weight:600;line-height:1;padding:5px 10px;cursor:pointer;
+    border:1px solid #DCE2E8;border-radius:var(--radius-pill);background:var(--surface);color:var(--ink-soft);
+    transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease);
+  }
+  .ficha-box .ficha-body .fx-imp-ref:hover{background:var(--surface-alt);}
+  .ficha-box .ficha-body .fx-imp-ref:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ok-bg);}
+  .ficha-box .ficha-body .fx-imp-ref.is-on{background:var(--warn-bg);border-color:var(--warn);color:var(--warn);}
+  .fx-imp-ref-msg{font-size:11px;color:var(--warn);}
+  .fx-imp-ref-msg[hidden]{display:none;}
+  .ficha-box .ficha-body input.is-ref{border-style:dashed;border-color:var(--warn);}
+  /* ---------- Ratios: pestaña de la ficha (fichaRenderRatios) ---------- */
+  .rt-ficha-top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px;margin-bottom:10px;}
+  .rt-imp{display:flex;flex-direction:column;gap:2px;min-width:0;}
+  .rt-imp-k{font-size:10px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;}
+  .rt-imp-k small{font-weight:500;text-transform:none;letter-spacing:0;margin-left:4px;}
+  .rt-imp-v{font-size:20px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .rt-tipo{min-width:220px;}
+  .rt-aviso{margin:0 0 12px;padding:8px 12px;border-radius:var(--radius-sm);background:var(--surface-alt);font-size:12.5px;color:var(--ink-soft);}
+  .rt-aviso.is-oblig{background:var(--danger-bg);color:var(--danger);}
+  .rt-aviso.is-ok{background:var(--ok-bg);color:var(--teal-deep);}
+  .rt-ficha-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-bottom:14px;}
+  @media (max-width:900px){ .rt-ficha-grid{grid-template-columns:minmax(0,1fr);} }
+  .rt-campos{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+  .rt-unidad{font-weight:600;text-transform:none;letter-spacing:0;color:var(--ink-dim);}
+  .rt-in{display:flex;align-items:center;gap:8px;}
+  .rt-in input[type=number]{flex:1;min-width:0;}
+  /* «No aplica»: chip compacto al lado del campo. Gana a los estilos generales de
+     la ficha (label en bloque e inputs al 100 % de ancho). */
+  .ficha-box .ficha-body label.rt-na{
+    display:inline-flex;flex:0 0 auto;align-items:center;gap:6px;margin:0;padding:6px 9px;
+    border:1px solid #DCE2E8;border-radius:var(--radius-pill);background:var(--surface);
+    font-size:11.5px;font-weight:600;line-height:1;color:var(--ink-soft);white-space:nowrap;cursor:pointer;
+    transition:background-color var(--dur-1) var(--ease),border-color var(--dur-1) var(--ease),color var(--dur-1) var(--ease);
+  }
+  .ficha-box .ficha-body label.rt-na:hover{background:var(--surface-alt);}
+  .ficha-box .ficha-body label.rt-na:has(input:checked){background:var(--ok-bg);border-color:var(--teal);color:var(--teal-deep);}
+  .ficha-box .ficha-body label.rt-na:has(input:focus-visible){box-shadow:0 0 0 3px var(--ok-bg);}
+  .ficha-box .ficha-body label.rt-na input[type="checkbox"]{
+    flex:0 0 13px;width:13px;height:13px;margin:0;padding:0;border:none;background:none;box-shadow:none;accent-color:var(--teal);cursor:pointer;
+  }
+  .rt-campo.is-na input[type=number]{background:var(--surface-alt);}
+  .rt-nota{margin:10px 0 0;font-size:11.5px;color:var(--ink-dim);line-height:1.45;}
+  .rt-act{color:var(--ink-soft);}
+  .rt-res-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;}
+  .rt-res{display:flex;flex-direction:column;gap:2px;padding:9px 11px;border:1px solid var(--line);border-radius:var(--radius-sm);background:var(--surface);min-width:0;}
+  .rt-res-k{font-size:11px;color:var(--ink-soft);}
+  .rt-res-v{font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .rt-res.is-vacio .rt-res-v{color:var(--ink-dim);}
+  .rt-res-m{font-size:10.5px;color:var(--ink-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+  /* ---------- Ratios: vista general (renderRatios) ---------- */
+  .rt-vista{display:flex;flex-direction:column;gap:14px;min-width:0;}
+  .rt-filtros{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 12px;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);}
+  .rt-f{display:flex;flex-direction:column;gap:4px;min-width:0;}
+  .rt-f > span{font-size:10px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;}
+  .rt-f select,.rt-f input{font:inherit;font-size:12.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);padding:6px 9px;min-width:130px;max-width:100%;}
+  .rt-f select:focus,.rt-f input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px var(--ok-bg);}
+  .rt-chips{display:flex;flex-wrap:wrap;gap:6px;}
+  .rt-chip{font:inherit;font-size:12px;font-weight:600;padding:5px 11px;border-radius:var(--radius-pill);border:1px solid var(--line);background:var(--surface);color:var(--ink-soft);cursor:pointer;}
+  .rt-chip.is-on{background:var(--ok-bg);border-color:var(--teal);color:var(--teal-deep);}
+  .rt-chip:focus-visible,.rt-limpiar:focus-visible,.rt-tabla th button:focus-visible{outline:none;box-shadow:0 0 0 3px var(--ok-bg);}
+  .rt-limpiar{font:inherit;font-size:12px;font-weight:600;color:var(--teal-deep);background:none;border:none;padding:6px 4px;cursor:pointer;margin-left:auto;}
+  .rt-resumen{margin:0;font-size:12px;color:var(--ink-soft);}
+  .rt-kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;}
+  .rt-kpi{display:flex;flex-direction:column;gap:2px;padding:11px 13px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);min-width:0;}
+  .rt-kpi-k{font-size:11px;font-weight:600;color:var(--ink-soft);}
+  .rt-kpi-v{font-size:18px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .rt-kpi-s{font-size:10.5px;color:var(--ink-dim);}
+  .rt-kpi.is-vacio .rt-kpi-v{color:var(--ink-dim);}
+  .rt-bloque{padding:14px 16px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-md);min-width:0;}
+  .rt-bloque-tit{margin:0 0 10px;font-size:10.5px;font-weight:700;color:var(--teal-deep);text-transform:uppercase;letter-spacing:.08em;}
+  .rt-est-form{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:flex-end;}
+  .rt-est-res{margin-top:12px;}
+  .rt-est-out{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;}
+  .rt-est-k{font-size:11px;font-weight:700;color:var(--ink-dim);text-transform:uppercase;letter-spacing:.06em;}
+  .rt-est-v{font-size:22px;font-weight:700;color:var(--teal-deep);font-variant-numeric:tabular-nums;}
+  .rt-est-r{font-size:12px;color:var(--ink-soft);}
+  .rt-est-vacio,.rt-vacio{margin:0;font-size:12.5px;color:var(--ink-dim);}
+  .rt-tabla-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
+  .rt-tabla{width:100%;border-collapse:collapse;font-size:12px;font-variant-numeric:tabular-nums;}
+  .rt-tabla th{background:var(--surface-alt);text-align:left;font-weight:600;white-space:nowrap;border-bottom:1px solid var(--line);padding:0;}
+  .rt-tabla th button{font:inherit;font-size:11px;font-weight:700;color:var(--ink-soft);background:none;border:none;padding:8px 10px;cursor:pointer;white-space:nowrap;width:100%;text-align:inherit;}
+  .rt-tabla th.is-num{text-align:right;}
+  .rt-tabla td{padding:7px 10px;border-bottom:1px solid var(--line);white-space:nowrap;color:var(--ink);}
+  .rt-tabla td.is-num{text-align:right;}
+  .rt-tabla td.is-txt{white-space:normal;min-width:150px;max-width:240px;}
+  .rt-tabla td.is-ratio{font-weight:600;}
+  .rt-tabla tbody tr{cursor:pointer;}
+  .rt-tabla tbody tr:hover td{background:var(--surface-alt);}
+  .rt-tabla tbody tr:focus-visible{outline:2px solid var(--teal);outline-offset:-2px;}
+  .rt-tabla .rt-sticky{position:sticky;left:0;z-index:1;background:var(--surface);}
+  .rt-tabla th.rt-sticky{z-index:2;background:var(--surface-alt);}
+  .rt-id{font-weight:700;color:var(--teal-deep);}
+  .rt-na-txt{color:var(--ink-dim);font-size:11px;}
+  @media (max-width:560px){
+    .rt-f{flex:1 1 140px;}
+    .rt-f select,.rt-f input{min-width:0;width:100%;}
+    .rt-limpiar{margin-left:0;}
+    .rt-tipo{min-width:0;width:100%;}
+  }
   .fx-campos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 12px;}
   @media (max-width:560px){ .fx-campos{grid-template-columns:minmax(0,1fr);} .fx-span-2,.fx-span-3{grid-column:auto !important;} }
   .fx-span-2{grid-column:span 2;}
@@ -8794,6 +8900,10 @@
       <button type="button" class="tab-btn side-item" data-tab="detalle" data-side-label="Gestión de oportunidades">
         <svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M3 14.5h18M9 9v11"/></svg>
         <span class="side-label">Gestión de oportunidades</span></button>
+      <!-- Ratios: consulta histórica de los ratios cargados en la pestaña Ratios de cada ficha. -->
+      <button type="button" class="tab-btn side-item" data-tab="ratios" data-side-label="Ratios">
+        <svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+        <span class="side-label">Ratios</span></button>
     </div>
     <div class="side-group" role="group" aria-labelledby="side-g-op" data-op="peru">
       <p class="side-group-label" id="side-g-op">Operación</p>
@@ -8809,6 +8919,10 @@
       <button type="button" class="tab-btn side-item" data-tab="detalle" data-side-label="Gestión de oportunidades">
         <svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M3 14.5h18M9 9v11"/></svg>
         <span class="side-label">Gestión de oportunidades</span></button>
+      <!-- Ratios: consulta histórica de los ratios cargados en la pestaña Ratios de cada ficha. -->
+      <button type="button" class="tab-btn side-item" data-tab="ratios" data-side-label="Ratios">
+        <svg class="side-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg>
+        <span class="side-label">Ratios</span></button>
     </div>
     <!-- Gestión Comercial: agenda, tareas, leads, cartera y seguimiento (Perú).
          Colombia usa el mismo panel desde su propio grupo, más abajo. -->
@@ -9343,6 +9457,27 @@
     </div>
   </div>
 
+  <!-- ============ RATIOS — consulta histórica ============
+       Se alimenta solo de o.ratios (pestaña Ratios de la ficha): una fila por
+       oportunidad (su ID), con el importe de la opción principal. Lo pinta
+       renderRatios(); el estimador se recalcula sin repintar la vista. -->
+  <div class="tab-panel" id="ratios">
+    <div class="rt-vista">
+      <div class="rt-filtros" id="rt-filtros" role="group" aria-label="Filtros de ratios"></div>
+      <p class="rt-resumen" id="rt-resumen" aria-live="polite"></p>
+      <div class="rt-kpis" id="rt-kpis"></div>
+      <section class="rt-bloque rt-est" aria-labelledby="rt-est-tit">
+        <p class="rt-bloque-tit" id="rt-est-tit">Estimador rápido</p>
+        <div class="rt-est-form" id="rt-est-form"></div>
+        <div class="rt-est-res" id="rt-est-res" aria-live="polite"></div>
+      </section>
+      <section class="rt-bloque" aria-labelledby="rt-tabla-tit">
+        <p class="rt-bloque-tit" id="rt-tabla-tit">Histórico de proyectos</p>
+        <div class="rt-tabla-wrap" id="rt-tabla"></div>
+      </section>
+    </div>
+  </div>
+
   <!-- ============ TAB 04 — DETALLE DE OPORTUNIDADES ============ -->
   <div class="tab-panel" id="detalle">
     <h2 class="print-only-title">04 · Gestión de oportunidades</h2>
@@ -9649,7 +9784,7 @@
           <div class="fx-sub" id="ficha-head-sub"></div>
         </div>
         <div class="fx-kpi" id="ficha-kpi" aria-live="polite">
-          <div class="fx-kpi-cell"><span class="fx-kpi-label">Importe USD</span><span class="fx-kpi-valor" id="ficha-kpi-importe">$0</span></div>
+          <div class="fx-kpi-cell"><span class="fx-kpi-label">Importe USD <span class="imp-ref" id="ficha-kpi-ref" title="Importe referencial: aún sin cotización" hidden>Referencial</span></span><span class="fx-kpi-valor" id="ficha-kpi-importe">$0</span></div>
           <div class="fx-kpi-cell" id="ficha-kpi-cop-cell" hidden><span class="fx-kpi-label">Importe COP</span><span class="fx-kpi-valor" id="ficha-kpi-cop">—</span></div>
           <div class="fx-kpi-cell"><span class="fx-kpi-label">Margen</span><span class="fx-kpi-valor is-margen" id="ficha-kpi-margen">—</span></div>
         </div>
@@ -9660,6 +9795,7 @@
         <button type="button" class="fx-tab is-active" role="tab" id="ficha-tab-info" aria-selected="true" aria-controls="ficha-panel-info" onclick="fichaSetTab('info')">Información general <span class="fx-tab-badge tone-ok" id="ficha-badge-info"></span></button>
         <button type="button" class="fx-tab" role="tab" id="ficha-tab-equipo" aria-selected="false" aria-controls="ficha-panel-equipo" onclick="fichaSetTab('equipo')">Equipo y tareas <span class="fx-tab-badge" id="ficha-badge-equipo"></span></button>
         <button type="button" class="fx-tab" role="tab" id="ficha-tab-entregables" aria-selected="false" aria-controls="ficha-panel-entregables" onclick="fichaSetTab('entregables')">Entregables <span class="fx-tab-badge tone-neutral" id="ficha-badge-entregables"></span></button>
+        <button type="button" class="fx-tab" role="tab" id="ficha-tab-ratios" aria-selected="false" aria-controls="ficha-panel-ratios" onclick="fichaSetTab('ratios')">Ratios <span class="fx-tab-badge" id="ficha-badge-ratios"></span></button>
       </div>
 
       <div class="modal-body ficha-body">
@@ -9691,7 +9827,15 @@
                      dos siguientes son los valores de No Frío ya existentes
                      (o.valorNoFrioEEMM / o.valorNoFrioOOCC). -->
                 <p class="fx-op-titulo fx-span-3" id="ficha-op-principal">Opción 1 <span class="fx-op-badge">Principal</span></p>
-                <label class="fx-campo"><span>Importe (USD) sin IGV</span><input type="number" id="m-importe" class="ficha-input fx-num" min="0" step="0.01" placeholder="Agregar…"></label>
+                <!-- Importe referencial (o.importeReferencial): sin cotización todavía, el
+                     importe se carga igual y se marca como referencial (ver importeRefHtml). -->
+                <div class="fx-campo fx-imp-campo"><span>Importe (USD) sin IGV</span><input type="number" id="m-importe" class="ficha-input fx-num" min="0" step="0.01" placeholder="Agregar…" aria-label="Importe (USD) sin IGV">
+                  <input type="hidden" id="m-importe-ref" value="">
+                  <div class="fx-imp-ref-row">
+                    <button type="button" class="fx-imp-ref" id="ficha-imp-ref" aria-pressed="false" onclick="fichaToggleImporteRef()" title="Marcar el importe como referencial: aún no hay cotización">Referencial</button>
+                    <small class="fx-imp-ref-msg" id="ficha-imp-ref-msg" hidden>Aún sin cotización</small>
+                  </div>
+                </div>
                 <!-- Colombia maneja dos importes: USD (o.importe, el que suma al pipeline) y COP (o.importeCOP). -->
                 <label class="fx-campo" id="ficha-cop-campo" hidden><span>Importe (COP)</span><input type="number" id="m-importe-cop" class="ficha-input fx-num" min="0" step="1" placeholder="Agregar…"></label>
                 <label class="fx-campo"><span>No frío EE.MM (USD)</span><input type="number" id="m-nofrio-eemm" class="ficha-input fx-num" min="0" step="0.01" placeholder="0.00"></label>
@@ -9776,6 +9920,12 @@
           </div>
           <div class="coe fx-ent" id="ficha-entregables-contenido"></div>
           <div id="ficha-historial-contenido" hidden></div>
+        </section>
+
+        <!-- 4 · RATIOS — parámetros técnicos y partidas de referencia (o.ratios).
+             El importe se lee de Información general, en solo lectura. -->
+        <section class="fx-panel" id="ficha-panel-ratios" role="tabpanel" aria-labelledby="ficha-tab-ratios" hidden>
+          <div id="ficha-ratios"></div>
         </section>
 
       </div>
@@ -10327,6 +10477,455 @@ function fechaClienteDesdeTareas(o){
 }
 /* Segmentación comercial — normaliza oportunidades antiguas (localStorage, respaldo
    HTML o datos semilla) que fueron creadas antes de agregar estos 5 campos. */
+/* ============================================================
+   RATIOS — parámetros técnicos y partidas económicas por oportunidad
+   Viven en o.ratios (columna jsonb `ratios`, supabase/36_ratios.sql), atados
+   al ID de la oportunidad y guardados con la ficha por la persistencia de
+   siempre (Supabase en Perú, coStore en Colombia):
+     o.ratios = {v:{pe,cf,at,ar,sp,eq,ins,gg}, na:[claves «No aplica»],
+                 tipo:'Tipo de proyecto', act:{f, por, ronda}} · null = sin datos
+   · Un campo vacío NO es cero: simplemente no está en v.
+   · El importe es SIEMPRE o.importe (opción principal, Información general):
+     las alternativas excluyentes no cuentan y las partidas no lo modifican.
+   · Una oportunidad = una fila: los cambios por ronda quedan en el Historial
+     («Actualización de ratios»), sin duplicar el registro.
+   · Obligatorio al PASAR a Negociación, Vendido o Perdido; los registros
+     históricos que ya estaban en esas etapas se consultan y guardan igual.
+   ============================================================ */
+const RATIOS_CAMPOS = [
+  {k:'pe',  grupo:'tec', label:'Potencia eléctrica',     unidad:'kW'},
+  {k:'cf',  grupo:'tec', label:'Capacidad frigorífica',  unidad:'kW'},
+  {k:'at',  grupo:'tec', label:'Área total del alcance', unidad:'m²'},
+  {k:'ar',  grupo:'tec', label:'Área refrigerada',       unidad:'m²'},
+  {k:'sp',  grupo:'tec', label:'Superficie de paneles',  unidad:'m²'},
+  {k:'eq',  grupo:'eco', label:'Suministro de equipos',  unidad:'USD'},
+  {k:'ins', grupo:'eco', label:'Instalación',            unidad:'USD'},
+  {k:'gg',  grupo:'eco', label:'Gastos generales',       unidad:'USD'},
+];
+const RATIOS_CAMPO = Object.fromEntries(RATIOS_CAMPOS.map(c=>[c.k, c]));
+const RATIOS_ETAPAS_OBLIGATORIAS = ['negociacion', 'cerrado', 'perdido'];
+/* Mismo catálogo que el tipo de proyecto de los leads (Gestión Comercial). */
+const RATIOS_TIPOS_PROY = ['Cámara de frío','Túnel de congelado','Planta de proceso','Planta empacadora','Almacén frigorífico','Mantenimiento / ampliación','Servicio de ingeniería','Otro'];
+/* num/den: clave de RATIOS_CAMPOS o 'imp' (importe total). est: se puede usar
+   en el estimador (importe = ratio × parámetro del denominador). */
+const RATIOS_DEF = [
+  {k:'usd_m2_at', label:'USD/m² de alcance',             corto:'USD/m² alc.',  num:'imp', den:'at',  fmt:'usd', est:true},
+  {k:'usd_m2_ar', label:'USD/m² refrigerado',            corto:'USD/m² refr.', num:'imp', den:'ar',  fmt:'usd', est:true},
+  {k:'usd_kw_cf', label:'USD/kW frigorífico',            corto:'USD/kW frig.', num:'imp', den:'cf',  fmt:'usd', est:true},
+  {k:'usd_kw_pe', label:'USD/kW eléctrico',              corto:'USD/kW eléc.', num:'imp', den:'pe',  fmt:'usd', est:true},
+  {k:'kw_m2',     label:'kW frigorífico/m² refrigerado', corto:'kW frig./m²',  num:'cf',  den:'ar',  fmt:'dec'},
+  {k:'usd_m2_sp', label:'USD/m² de paneles',             corto:'USD/m² pan.',  num:'imp', den:'sp',  fmt:'usd', est:true},
+  {k:'pct_eq',    label:'% Suministro de equipos',       corto:'% Equipos',    num:'eq',  den:'imp', fmt:'pct'},
+  {k:'pct_ins',   label:'% Instalación',                 corto:'% Instal.',    num:'ins', den:'imp', fmt:'pct'},
+  {k:'pct_gg',    label:'% Gastos generales',            corto:'% GG',         num:'gg',  den:'imp', fmt:'pct'},
+];
+const RATIOS_DEF_K = Object.fromEntries(RATIOS_DEF.map(d=>[d.k, d]));
+
+function ratiosNum(v){
+  if(v===null || v===undefined || v==='') return null;
+  const n = Number(v);
+  return isFinite(n) && n >= 0 ? n : null;
+}
+function ratiosNormalizar(r){
+  const src = (r && typeof r==='object' && !Array.isArray(r)) ? r : {};
+  const v = (src.v && typeof src.v==='object') ? src.v : {};
+  const na = Array.isArray(src.na) ? src.na : [];
+  const out = {v:{}, na:[], tipo: typeof src.tipo==='string' ? src.tipo : ''};
+  RATIOS_CAMPOS.forEach(c=>{
+    if(na.includes(c.k)){ out.na.push(c.k); return; }
+    const n = ratiosNum(v[c.k]);
+    if(n!==null) out.v[c.k] = n;
+  });
+  if(src.act && typeof src.act==='object') out.act = {f:String(src.act.f || ''), por:String(src.act.por || ''), ronda:Number(src.act.ronda) || 1};
+  return out;
+}
+function ratiosVacio(r){ return !r || (!Object.keys(r.v || {}).length && !(r.na || []).length && !r.tipo); }
+/* Lo que se guarda en la oportunidad: null si no hay ningún dato. */
+function ratiosDeOportunidad(o){ return o && o.ratios && !ratiosVacio(o.ratios) ? o.ratios : null; }
+/* Huella de los datos (sin la marca de actualización) para detectar cambios. */
+function ratiosFirma(r){
+  const x = ratiosNormalizar(r);
+  return JSON.stringify([RATIOS_CAMPOS.map(c=>x.na.includes(c.k) ? 'na' : (x.v[c.k]===undefined ? '' : x.v[c.k])), x.tipo]);
+}
+function ratiosEstadoCampo(r, k){ return r.na.includes(k) ? 'na' : (r.v[k]!==undefined ? 'ok' : 'vacio'); }
+function ratiosFaltantes(r){ return RATIOS_CAMPOS.filter(c=>ratiosEstadoCampo(r, c.k)==='vacio'); }
+function ratiosEtapaObligatoria(etapa){ return RATIOS_ETAPAS_OBLIGATORIAS.includes(etapa); }
+/* Valor utilizable de un término: null si está vacío, es «No aplica» o (el
+   importe) no es positivo. */
+function ratiosTermino(r, importe, k){
+  if(k==='imp') return Number(importe) > 0 ? Number(importe) : null;
+  if(r.na.includes(k)) return null;
+  return r.v[k]!==undefined ? r.v[k] : null;
+}
+function ratiosCalcular(r, importe){
+  const out = {};
+  RATIOS_DEF.forEach(d=>{
+    const n = ratiosTermino(r, importe, d.num), den = ratiosTermino(r, importe, d.den);
+    out[d.k] = (n===null || den===null || den===0) ? null : n / den;
+  });
+  return out;
+}
+/* Por qué un ratio no se calcula (para la ficha). */
+function ratiosMotivo(r, importe, d){
+  const t = k=>{
+    if(k==='imp') return Number(importe) > 0 ? '' : 'Importe sin cargar';
+    if(r.na.includes(k)) return RATIOS_CAMPO[k].label + ': no aplica';
+    if(r.v[k]===undefined) return 'Falta ' + RATIOS_CAMPO[k].label.toLowerCase();
+    if(r.v[k]===0 && k===d.den) return RATIOS_CAMPO[k].label + ' en 0';
+    return '';
+  };
+  return t(d.den) || t(d.num) || '';
+}
+function ratiosFmtNum(x, dec){ return Number(x).toLocaleString('es-PE', {minimumFractionDigits:0, maximumFractionDigits:dec}); }
+function ratiosFmt(d, x){
+  if(x===null || x===undefined || !isFinite(x)) return '—';
+  if(d.fmt==='usd') return 'US$ ' + ratiosFmtNum(x, x < 100 ? 2 : 0);
+  if(d.fmt==='pct') return ratiosFmtNum(x * 100, 1) + ' %';
+  return ratiosFmtNum(x, 3);
+}
+function ratiosFmtCampo(c, x){
+  if(x===null || x===undefined) return '—';
+  return c.unidad==='USD' ? formatMoneda(x) : ratiosFmtNum(x, 2) + ' ' + c.unidad;
+}
+function ratiosTextoCampo(r, c){
+  const st = ratiosEstadoCampo(r, c.k);
+  return st==='na' ? 'No aplica' : (st==='ok' ? ratiosFmtCampo(c, r.v[c.k]) : '');
+}
+/* Foto para el Historial: {clave: texto} de lo cargado. */
+function ratiosFotoHist(r){
+  const x = ratiosNormalizar(r), out = {};
+  RATIOS_CAMPOS.forEach(c=>{ out[c.k] = ratiosTextoCampo(x, c); });
+  out.tipo = x.tipo || '';
+  return out;
+}
+function ratiosCambiosHist(a, b){
+  const etiquetas = RATIOS_CAMPOS.map(c=>[c.k, c.label]).concat([['tipo', 'Tipo de proyecto']]);
+  return etiquetas.filter(([k])=>(a && a[k] || '') !== (b && b[k] || '')).map(([k, label])=>({label, ant:(a && a[k]) || '—', nue:(b && b[k]) || '—'}));
+}
+
+/* ---------- Pestaña Ratios de la ficha ----------
+   modalRatios es el borrador; saveModal lo escribe en o.ratios. */
+let modalRatios = ratiosNormalizar(null);
+let modalRatiosOriginal = null;
+let fichaRatiosMarcar = false;
+function fichaRatiosPreparar(o){
+  modalRatios = ratiosNormalizar(o ? o.ratios : null);
+  modalRatiosOriginal = o ? ratiosDeOportunidad(o) : null;
+  fichaRatiosMarcar = false;
+  fichaRatiosBadge();
+}
+function fichaRatiosImporte(){
+  const el = document.getElementById('m-importe');
+  const n = el ? parseFloat(el.value) : NaN;
+  return isNaN(n) ? 0 : n;
+}
+function fichaRatiosEtapa(){ const el = document.getElementById('m-etapa'); return el ? el.value : ''; }
+/* Obligatorio si la ficha pasa a Negociación / Vendido / Perdido. Una
+   oportunidad que ya estaba en esa etapa (registro histórico) no se bloquea. */
+function fichaRatiosExigibles(){
+  const etapa = fichaRatiosEtapa();
+  if(!ratiosEtapaObligatoria(etapa)) return false;
+  const o = typeof fichaOpp==='function' ? fichaOpp() : null;
+  return !o || o.etapa !== etapa;
+}
+function fichaRatiosBadge(){
+  const b = document.getElementById('ficha-badge-ratios');
+  if(!b) return;
+  const total = RATIOS_CAMPOS.length, faltan = ratiosFaltantes(modalRatios).length, hechos = total - faltan;
+  const oblig = ratiosEtapaObligatoria(fichaRatiosEtapa());
+  b.className = 'fx-tab-badge ' + (!faltan ? 'tone-ok' : (oblig ? 'tone-danger' : 'tone-neutral'));
+  b.textContent = !hechos && !oblig ? '' : (faltan ? hechos + '/' + total : '✓');
+  b.title = faltan ? faltan + ' campo' + (faltan===1 ? '' : 's') + ' sin completar' + (oblig ? ' (obligatorio en esta etapa)' : '') : 'Ratios completos';
+}
+function fichaRatiosCampoHtml(c){
+  const r = modalRatios, st = ratiosEstadoCampo(r, c.k);
+  const falta = fichaRatiosMarcar && st==='vacio' && ratiosEtapaObligatoria(fichaRatiosEtapa());
+  return `<div class="fx-campo rt-campo${st==='na' ? ' is-na' : ''}${falta ? ' is-falta' : ''}" id="rt-c-${c.k}">
+      <span>${escAttr(c.label)} <small class="rt-unidad">${c.unidad==='USD' ? 'USD' : c.unidad}</small></span>
+      <div class="rt-in">
+        <input type="number" id="rt-${c.k}" class="ficha-input fx-num" min="0" step="any" inputmode="decimal"
+          placeholder="${st==='na' ? 'No aplica' : 'Sin dato'}" value="${st==='ok' ? r.v[c.k] : ''}"${st==='na' ? ' disabled' : ''}
+          aria-label="${escAttr(c.label)} (${c.unidad})" oninput="fichaRatiosValor('${c.k}', this.value)">
+        <label class="rt-na" title="Marcar «No aplica» para este proyecto"><input type="checkbox"${st==='na' ? ' checked' : ''} onchange="fichaRatiosNA('${c.k}', this.checked)"><span>No aplica</span></label>
+      </div>
+    </div>`;
+}
+function fichaRatiosResultadosHtml(){
+  const r = modalRatios, imp = fichaRatiosImporte(), calc = ratiosCalcular(r, imp);
+  return RATIOS_DEF.map(d=>{
+    const x = calc[d.k], motivo = x===null ? ratiosMotivo(r, imp, d) : '';
+    return `<div class="rt-res${x===null ? ' is-vacio' : ''}"${motivo ? ` title="${escAttr(motivo)}"` : ''}>
+        <span class="rt-res-k">${escAttr(d.label)}</span>
+        <span class="rt-res-v">${ratiosFmt(d, x)}</span>
+        ${motivo ? `<small class="rt-res-m">${escAttr(motivo)}</small>` : ''}
+      </div>`;
+  }).join('');
+}
+function fichaRenderRatios(){
+  const cont = document.getElementById('ficha-ratios');
+  if(!cont) return;
+  const r = modalRatios, etapa = fichaRatiosEtapa(), oblig = ratiosEtapaObligatoria(etapa);
+  const etapaTxt = (ETAPAS.find(e=>e.value===etapa) || {}).label || '—';
+  const faltan = ratiosFaltantes(r).length;
+  const aviso = oblig
+    ? (faltan ? `<p class="rt-aviso is-oblig">Obligatorio en <b>${escAttr(etapaTxt)}</b>: completa ${faltan} campo${faltan===1 ? '' : 's'} o márcalo${faltan===1 ? '' : 's'} como «No aplica».</p>`
+              : `<p class="rt-aviso is-ok">Completo para <b>${escAttr(etapaTxt)}</b>.</p>`)
+    : `<p class="rt-aviso">Opcional en esta etapa. Obligatorio al pasar a Negociación, Vendido o Perdido.</p>`;
+  const act = r.act ? `<span class="rt-act">Última actualización: ${formatFechaCorta(r.act.f)}${r.act.por ? ' · ' + escAttr(r.act.por) : ''} · Ronda ${r.act.ronda}</span>` : '';
+  const tipos = RATIOS_TIPOS_PROY.concat(r.tipo && !RATIOS_TIPOS_PROY.includes(r.tipo) ? [r.tipo] : []);
+  cont.innerHTML = `
+    <div class="rt-ficha-top">
+      <div class="rt-imp"><span class="rt-imp-k">Importe total del proyecto <small>Información general · solo lectura</small></span>
+        <span class="rt-imp-v" id="rt-ficha-importe">${fichaRatiosImporte() > 0 ? formatMoneda(fichaRatiosImporte()) : 'Sin importe'}</span></div>
+      <label class="fx-campo rt-tipo"><span>Tipo de proyecto</span>
+        <select class="ficha-input" id="rt-tipo" onchange="fichaRatiosTipo(this.value)"><option value="">Sin clasificar</option>${tipos.map(t=>`<option value="${escAttr(t)}"${t===r.tipo ? ' selected' : ''}>${escAttr(t)}</option>`).join('')}</select>
+      </label>
+    </div>
+    ${aviso}
+    <div class="rt-ficha-grid">
+      <div class="fx-card"><p class="fx-card-title">Parámetros técnicos</p>
+        <div class="rt-campos">${RATIOS_CAMPOS.filter(c=>c.grupo==='tec').map(fichaRatiosCampoHtml).join('')}</div></div>
+      <div class="fx-card"><p class="fx-card-title">Partidas económicas de referencia (USD)</p>
+        <div class="rt-campos">${RATIOS_CAMPOS.filter(c=>c.grupo==='eco').map(fichaRatiosCampoHtml).join('')}</div>
+        <p class="rt-nota">Referencias parciales: no representan el presupuesto completo ni modifican el importe.</p></div>
+    </div>
+    <div class="fx-card rt-calc"><p class="fx-card-title">Ratios calculados</p>
+      <div class="rt-res-grid" id="rt-ficha-res">${fichaRatiosResultadosHtml()}</div>
+      <p class="rt-nota">Sin cálculo cuando el denominador está vacío, en 0 o marcado «No aplica». Los porcentajes no necesariamente suman 100 %.${act ? ' ' + act : ''}</p></div>`;
+  fichaRatiosBadge();
+}
+/* Al escribir solo se refrescan resultados y marca: el campo no pierde el foco. */
+function fichaRatiosRefrescar(k){
+  const res = document.getElementById('rt-ficha-res');
+  if(res) res.innerHTML = fichaRatiosResultadosHtml();
+  if(k){
+    const w = document.getElementById('rt-c-' + k);
+    if(w && ratiosEstadoCampo(modalRatios, k)!=='vacio') w.classList.remove('is-falta');
+  }
+  fichaRatiosBadge();
+}
+function fichaRatiosValor(k, valor){
+  if(!puedeEditarFicha()) return;
+  const n = ratiosNum(valor);
+  if(n===null) delete modalRatios.v[k]; else modalRatios.v[k] = n;
+  fichaRatiosRefrescar(k);
+}
+function fichaRatiosNA(k, on){
+  if(!puedeEditarFicha()) return;
+  modalRatios.na = modalRatios.na.filter(x=>x!==k);
+  if(on){ modalRatios.na.push(k); delete modalRatios.v[k]; }
+  fichaRenderRatios();
+  if(!on){ const inp = document.getElementById('rt-' + k); if(inp) inp.focus(); }
+}
+function fichaRatiosTipo(v){
+  if(!puedeEditarFicha()) return;
+  modalRatios.tipo = v || '';
+  fichaRatiosBadge();
+}
+/* Antes de guardar: si la ficha pasa a una etapa obligatoria, pide lo que falte. */
+function fichaRatiosValidar(){
+  if(!fichaRatiosExigibles()) return true;
+  const faltan = ratiosFaltantes(modalRatios);
+  if(!faltan.length) return true;
+  fichaRatiosMarcar = true;
+  fichaSetTab('ratios');
+  const inp = document.getElementById('rt-' + faltan[0].k);
+  if(inp) inp.focus();
+  const etapaTxt = (ETAPAS.find(e=>e.value===fichaRatiosEtapa()) || {}).label || '';
+  showToast('Para pasar a ' + etapaTxt + ' completa los ratios (' + faltan.length + ' pendiente' + (faltan.length===1 ? '' : 's') + ') o márcalos como «No aplica».', 'warn');
+  return false;
+}
+/* Valor a guardar: sin cambios conserva el registro tal cual (con su marca);
+   con cambios, anota fecha, usuario y ronda. */
+function fichaRatiosParaGuardar(ronda){
+  const limpio = ratiosNormalizar(modalRatios);
+  if(ratiosVacio(limpio)) return null;
+  if(modalRatiosOriginal && ratiosFirma(modalRatiosOriginal)===ratiosFirma(limpio)) return modalRatiosOriginal;
+  let por = '';
+  try{ por = nombreUsuarioHistorial() || ''; }catch(e){}
+  limpio.act = {f:todayISO(), por, ronda:ronda || 1};
+  return limpio;
+}
+
+/* ---------- Vista general «Ratios» ----------
+   Consulta de la operación activa (Perú o Colombia: cada una con sus datos y
+   sus permisos). Una fila por oportunidad con datos de ratios. Por defecto
+   solo Vendido; Negociación y Perdido se suman desde el filtro de estado. */
+const RT_ESTADOS = [
+  {k:'cerrado', label:'Vendido'},
+  {k:'negociacion', label:'Negociación'},
+  {k:'perdido', label:'Perdido'},
+  {k:'otras', label:'Otras etapas'},
+];
+let rtFiltros = {pais:'', anio:'', sector:'', refrig:'', tipo:'', estados:['cerrado']};
+let rtEst = {ratio:'usd_m2_ar', stat:'mediana', param:''};
+let rtOrden = {k:'id', dir:-1};
+function ratiosVistaActiva(){ const p = document.getElementById('ratios'); return !!p && p.classList.contains('active'); }
+function rtAnio(o){ return String(o.mesCierre || '').slice(0, 4) || String(o.fechaInicio || '').slice(0, 4) || ''; }
+function rtEstadoClave(o){ return ['cerrado','negociacion','perdido'].includes(o.etapa) ? o.etapa : 'otras'; }
+function rtPaisLabel(v){ return (PAISES.find(p=>p.value===v) || {}).label || (v ? v : 'Sin país'); }
+function rtUniverso(){
+  return oportunidades.filter(o=>ratiosDeOportunidad(o)).map(o=>{
+    const r = ratiosNormalizar(o.ratios);
+    return {o, r, calc:ratiosCalcular(r, o.importe)};
+  });
+}
+function rtFiltrar(univ){
+  const f = rtFiltros;
+  return univ.filter(({o, r})=>
+    (!f.pais || (o.pais || '')===f.pais) &&
+    (!f.anio || rtAnio(o)===f.anio) &&
+    (!f.sector || (o.sector || '')===f.sector) &&
+    (!f.refrig || (refrigeranteDisplay(o) || '')===f.refrig) &&
+    (!f.tipo || (r.tipo || '')===f.tipo) &&
+    f.estados.includes(rtEstadoClave(o)));
+}
+function rtCuantil(orden, q){
+  if(!orden.length) return null;
+  const pos = (orden.length - 1) * q, lo = Math.floor(pos), hi = Math.ceil(pos);
+  return orden[lo] + (orden[hi] - orden[lo]) * (pos - lo);
+}
+function rtEstadistica(filas, k){
+  const vals = filas.map(x=>x.calc[k]).filter(x=>x!==null && isFinite(x)).sort((a,b)=>a-b);
+  if(!vals.length) return {n:0};
+  return {n:vals.length, mediana:rtCuantil(vals, .5), promedio:vals.reduce((s,x)=>s+x, 0) / vals.length,
+          p25:rtCuantil(vals, .25), p75:rtCuantil(vals, .75), min:vals[0], max:vals[vals.length - 1]};
+}
+function rtSelectHtml(id, label, campo, opciones){
+  const val = rtFiltros[campo];
+  const ops = opciones.slice();
+  if(val && !ops.some(x=>x[0]===val)) ops.push([val, val]);
+  return `<label class="rt-f"><span>${label}</span><select id="${id}" onchange="rtSetFiltro('${campo}', this.value)">
+      <option value="">Todos</option>${ops.map(([v, l])=>`<option value="${escAttr(v)}"${v===val ? ' selected' : ''}>${escAttr(l)}</option>`).join('')}</select></label>`;
+}
+function rtUnicos(univ, fn){ return [...new Set(univ.map(fn).filter(Boolean))].sort((a,b)=>String(a).localeCompare(String(b), 'es')); }
+function rtRenderFiltros(univ){
+  const el = document.getElementById('rt-filtros');
+  if(!el) return;
+  const estados = RT_ESTADOS.map(e=>{
+    const on = rtFiltros.estados.includes(e.k);
+    return `<button type="button" class="rt-chip${on ? ' is-on' : ''}" aria-pressed="${on}" onclick="rtToggleEstado('${e.k}')">${e.label}</button>`;
+  }).join('');
+  el.innerHTML =
+    rtSelectHtml('rt-f-pais', 'País', 'pais', rtUnicos(univ, x=>x.o.pais).map(v=>[v, rtPaisLabel(v)])) +
+    rtSelectHtml('rt-f-anio', 'Año', 'anio', rtUnicos(univ, x=>rtAnio(x.o)).reverse().map(v=>[v, v])) +
+    rtSelectHtml('rt-f-sector', 'Sector', 'sector', rtUnicos(univ, x=>x.o.sector).map(v=>[v, v])) +
+    rtSelectHtml('rt-f-refrig', 'Refrigerante', 'refrig', rtUnicos(univ, x=>refrigeranteDisplay(x.o)).map(v=>[v, v])) +
+    rtSelectHtml('rt-f-tipo', 'Tipo de proyecto', 'tipo', rtUnicos(univ, x=>x.r.tipo).map(v=>[v, v])) +
+    `<div class="rt-f rt-f-estado"><span>Estado</span><div class="rt-chips" role="group" aria-label="Estado">${estados}</div></div>` +
+    (rtFiltrosActivos() ? `<button type="button" class="rt-limpiar" onclick="rtLimpiarFiltros()">Limpiar filtros</button>` : '');
+}
+function rtFiltrosActivos(){
+  const f = rtFiltros;
+  return !!(f.pais || f.anio || f.sector || f.refrig || f.tipo) || f.estados.length!==1 || f.estados[0]!=='cerrado';
+}
+function rtSetFiltro(campo, v){ rtFiltros[campo] = v || ''; renderRatios(); }
+function rtToggleEstado(k){
+  const s = rtFiltros.estados;
+  rtFiltros.estados = s.includes(k) ? s.filter(x=>x!==k) : s.concat([k]);
+  renderRatios();
+}
+function rtLimpiarFiltros(){ rtFiltros = {pais:'', anio:'', sector:'', refrig:'', tipo:'', estados:['cerrado']}; renderRatios(); }
+function rtRenderKpis(filas){
+  const el = document.getElementById('rt-kpis');
+  if(!el) return;
+  el.innerHTML = RATIOS_DEF.map(d=>{
+    const st = rtEstadistica(filas, d.k);
+    const rango = st.n >= 4 ? 'P25–P75 ' + ratiosFmt(d, st.p25) + ' – ' + ratiosFmt(d, st.p75)
+      : (st.n > 1 ? 'Rango ' + ratiosFmt(d, st.min) + ' – ' + ratiosFmt(d, st.max) : '');
+    return `<div class="rt-kpi${st.n ? '' : ' is-vacio'}">
+        <span class="rt-kpi-k">${escAttr(d.label)}</span>
+        <span class="rt-kpi-v" title="Mediana">${st.n ? ratiosFmt(d, st.mediana) : '—'}</span>
+        <span class="rt-kpi-s">${st.n ? 'Mediana · ' + st.n + ' proyecto' + (st.n===1 ? '' : 's') : 'Sin datos'}</span>
+        ${rango ? `<span class="rt-kpi-s">${rango}</span>` : ''}
+      </div>`;
+  }).join('');
+}
+function rtRenderEstimadorForm(){
+  const el = document.getElementById('rt-est-form');
+  if(!el) return;
+  const defs = RATIOS_DEF.filter(d=>d.est);
+  if(!RATIOS_DEF_K[rtEst.ratio] || !RATIOS_DEF_K[rtEst.ratio].est) rtEst.ratio = defs[0].k;
+  const d = RATIOS_DEF_K[rtEst.ratio], c = RATIOS_CAMPO[d.den];
+  el.innerHTML = `
+    <label class="rt-f"><span>Ratio histórico</span><select id="rt-est-ratio" onchange="rtEst.ratio=this.value;rtEst.param='';rtRenderEstimadorForm();rtRenderEstimador()">
+      ${defs.map(x=>`<option value="${x.k}"${x.k===rtEst.ratio ? ' selected' : ''}>${escAttr(x.label)}</option>`).join('')}</select></label>
+    <label class="rt-f"><span>Valor</span><select id="rt-est-stat" onchange="rtEst.stat=this.value;rtRenderEstimador()">
+      <option value="mediana"${rtEst.stat==='mediana' ? ' selected' : ''}>Mediana</option>
+      <option value="promedio"${rtEst.stat==='promedio' ? ' selected' : ''}>Promedio</option></select></label>
+    <label class="rt-f"><span>${escAttr(c.label)} (${c.unidad})</span><input type="number" id="rt-est-param" min="0" step="any" inputmode="decimal" placeholder="Ingresa el valor" value="${escAttr(rtEst.param)}" oninput="rtEst.param=this.value;rtRenderEstimador()"></label>`;
+}
+function rtRenderEstimador(filas){
+  const el = document.getElementById('rt-est-res');
+  if(!el) return;
+  if(!filas) filas = rtFiltrar(rtUniverso());
+  const d = RATIOS_DEF_K[rtEst.ratio], c = RATIOS_CAMPO[d.den];
+  const st = rtEstadistica(filas, d.k), x = ratiosNum(rtEst.param);
+  if(!st.n){ el.innerHTML = `<p class="rt-est-vacio">Ningún proyecto del filtro tiene ${escAttr(d.label)}.</p>`; return; }
+  const ratio = st[rtEst.stat];
+  const base = `${rtEst.stat==='mediana' ? 'Mediana' : 'Promedio'} ${ratiosFmt(d, ratio)} · ${st.n} proyecto${st.n===1 ? '' : 's'}`;
+  if(x===null || x===0){ el.innerHTML = `<p class="rt-est-vacio">${base}. Ingresa ${escAttr(c.label.toLowerCase())} para obtener el importe referencial.</p>`; return; }
+  const rango = st.n >= 4 ? `<span class="rt-est-r">Rango P25–P75: ${formatMoneda(st.p25 * x)} – ${formatMoneda(st.p75 * x)}</span>` : '';
+  el.innerHTML = `<div class="rt-est-out"><span class="rt-est-k">Importe referencial</span><span class="rt-est-v">${formatMoneda(ratio * x)}</span>
+      <span class="rt-est-r">${base} × ${ratiosFmtNum(x, 2)} ${c.unidad}</span>${rango}</div>`;
+}
+const RT_COLS = [
+  {k:'id', label:'Código', val:x=>x.o.id},
+  {k:'cliente', label:'Cliente', val:x=>x.o.cliente || ''},
+  {k:'proyecto', label:'Proyecto', val:x=>x.o.proyecto || ''},
+  {k:'etapa', label:'Estado', val:x=>etapaLabelDisplay(x.o.etapa)},
+  {k:'importe', label:'Importe', val:x=>Number(x.o.importe) || 0, num:true},
+].concat(RATIOS_CAMPOS.map(c=>({k:'c_' + c.k, label:c.label + ' (' + c.unidad + ')', val:x=>x.r.v[c.k]===undefined ? null : x.r.v[c.k], num:true, campo:c})))
+ .concat(RATIOS_DEF.map(d=>({k:'r_' + d.k, label:d.corto, title:d.label, val:x=>x.calc[d.k], num:true, def:d})));
+function rtOrdenar(k){ rtOrden = rtOrden.k===k ? {k, dir:-rtOrden.dir} : {k, dir:RT_COLS.find(c=>c.k===k).num ? -1 : 1}; renderRatios(); }
+function rtRenderTabla(filas){
+  const el = document.getElementById('rt-tabla');
+  if(!el) return;
+  if(!filas.length){ el.innerHTML = '<p class="rt-vacio">No hay proyectos con ratios para estos filtros. Los datos se cargan en la pestaña Ratios de cada oportunidad.</p>'; return; }
+  const col = RT_COLS.find(c=>c.k===rtOrden.k) || RT_COLS[0];
+  const orden = filas.slice().sort((a,b)=>{
+    const va = col.val(a), vb = col.val(b);
+    if(va===null && vb===null) return 0;
+    if(va===null) return 1;
+    if(vb===null) return -1;
+    return (typeof va==='number' && typeof vb==='number' ? va - vb : String(va).localeCompare(String(vb), 'es')) * rtOrden.dir;
+  });
+  const celda = (c, x)=>{
+    if(c.k==='id') return `<span class="rt-id">#${x.o.id}</span>`;
+    if(c.k==='importe') return formatMoneda(x.o.importe) + importeRefHtml(x.o);
+    if(c.campo){ const st = ratiosEstadoCampo(x.r, c.campo.k); return st==='na' ? '<span class="rt-na-txt">N/A</span>' : (st==='ok' ? ratiosFmtNum(x.r.v[c.campo.k], c.campo.unidad==='USD' ? 0 : 2) : '—'); }
+    if(c.def) return ratiosFmt(c.def, x.calc[c.def.k]);
+    return escAttr(c.val(x));
+  };
+  el.innerHTML = `<table class="rt-tabla"><thead><tr>${RT_COLS.map(c=>{
+      const on = c.k===rtOrden.k;
+      return `<th scope="col" class="${c.num ? 'is-num' : ''}${c.k==='id' ? ' rt-sticky' : ''}"${on ? ` aria-sort="${rtOrden.dir > 0 ? 'ascending' : 'descending'}"` : ''}><button type="button" onclick="rtOrdenar('${c.k}')"${c.title ? ` title="${escAttr(c.title)}"` : ''}>${escAttr(c.label)}${on ? (rtOrden.dir > 0 ? ' ▲' : ' ▼') : ''}</button></th>`;
+    }).join('')}</tr></thead>
+    <tbody>${orden.map(x=>`<tr tabindex="0" onclick="rtAbrirFicha(${x.o.id})" onkeydown="if(event.key==='Enter'){event.preventDefault();rtAbrirFicha(${x.o.id});}" title="Abrir la ficha de la oportunidad #${x.o.id}">
+      ${RT_COLS.map(c=>`<td class="${c.num ? 'is-num' : ''}${c.k==='id' ? ' rt-sticky' : ''}${c.def ? ' is-ratio' : ''}${c.k==='cliente' || c.k==='proyecto' ? ' is-txt' : ''}">${celda(c, x)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+}
+/* Abre la ficha original en su pestaña Ratios (con los permisos de siempre). */
+function rtAbrirFicha(id){
+  openEditModal(id);
+  const ov = document.getElementById('modal-overlay');
+  if(ov && !ov.classList.contains('hidden') && editingOppId===id) fichaSetTab('ratios');
+}
+function renderRatios(){
+  if(!document.getElementById('rt-filtros')) return;
+  const univ = rtUniverso(), filas = rtFiltrar(univ);
+  rtRenderFiltros(univ);
+  const res = document.getElementById('rt-resumen');
+  if(res){
+    const sinDatos = oportunidades.length - univ.length;
+    res.textContent = filas.length + ' de ' + univ.length + ' proyecto' + (univ.length===1 ? '' : 's') + ' con ratios considerados'
+      + (sinDatos > 0 ? ' · ' + sinDatos + ' sin ratios cargados' : '') + ' · ' + coOpLabel(operacionActiva);
+  }
+  rtRenderKpis(filas);
+  rtRenderEstimadorForm();
+  rtRenderEstimador(filas);
+  rtRenderTabla(filas);
+}
+
 function ensureNuevosCampos(o){
   if(o.probabilidadCierre===undefined) o.probabilidadCierre = null;
   if(o.mesCierre===undefined) o.mesCierre = '';
@@ -10382,6 +10981,10 @@ function ensureNuevosCampos(o){
   if(typeof o.productosOtro!=='string') o.productosOtro = '';
   /* Incidencias de desempeño (registro manual, ver supabase/21_incidencias.sql). */
   if(!Array.isArray(o.incidencias)) o.incidencias = [];
+  /* Importe referencial (supabase/37): sin cotización todavía. */
+  o.importeReferencial = o.importeReferencial===true;
+  /* Ratios (supabase/36_ratios.sql): null = sin datos. Un vacío nunca se vuelve 0. */
+  o.ratios = (o.ratios && typeof o.ratios==='object' && !ratiosVacio(ratiosNormalizar(o.ratios))) ? ratiosNormalizar(o.ratios) : null;
   if(!Array.isArray(o.apoyos)) o.apoyos = [];
   o.apoyos = o.apoyos.filter(a=> a && ['arquitectura','presupuestos'].includes(a.area) && a.responsable);
   if(!Array.isArray(o.historial)) o.historial = [];
@@ -11138,7 +11741,7 @@ const EJEC_COLS_REVISION = ['prioridad_tablero', 'semana_revision', 'secuencia_s
 const EJEC_COLS_INFO = ['cliente', 'cliente_id', 'proyecto', 'contacto', 'importe', 'valor_no_frio_eemm', 'valor_no_frio_oocc',
   'margen_comercial', 'refrigerante', 'refrigerante_otro', 'f_inicio', 'fecha_seguimiento', 'fecha_comprometida_cliente',
   'etapa', 'estado_operativo', 'prioridad_tablero', 'segmento_cliente', 'sector', 'productos', 'productos_otro',
-  'probabilidad_cierre', 'mes_cierre', 'duracion_proyecto', 'zona', 'region', 'cotizaciones'];
+  'probabilidad_cierre', 'mes_cierre', 'duracion_proyecto', 'zona', 'region', 'cotizaciones', 'ratios', 'importe_referencial'];
 let fichaEdicionEjecutivo = false;
 function fichaEdicionEjecutivoPermitida(o){ return !puedeEditar && !!o && esEjecutivo() && oppEsMia(o); }
 function puedeEditarFicha(){ return puedeEditar || fichaEdicionEjecutivo; }
@@ -11195,7 +11798,7 @@ let detalleErrorNube = '';
    base rechace TODO el upsert (PGRST204) y ningún cambio suba a la nube; para no
    perder los datos por una columna, se detectan las que faltan y se sigue
    sincronizando sin ellas. Lo único que queda sin persistir es ese campo. */
-const COLUMNAS_OPCIONALES = ['orden_trabajo', 'prioridad_tablero', 'duracion_proyecto', 'fecha_seguimiento', 'contacto', 'zona', 'region', 'sector', 'apoyos', 'semana_revision', 'secuencia_semana', 'fecha_comprometida_cliente', 'pais', 'incidencias', 'cotizaciones', 'productos', 'productos_otro', 'cliente_id'];
+const COLUMNAS_OPCIONALES = ['orden_trabajo', 'prioridad_tablero', 'duracion_proyecto', 'fecha_seguimiento', 'contacto', 'zona', 'region', 'sector', 'apoyos', 'semana_revision', 'secuencia_semana', 'fecha_comprometida_cliente', 'pais', 'incidencias', 'cotizaciones', 'productos', 'productos_otro', 'cliente_id', 'ratios', 'importe_referencial'];
 /* Igual que COLUMNAS_OPCIONALES, pero para la tabla entregables: "Requiere
    metrado", su responsable y el vínculo con el Metrado autogenerado se agregaron
    por entregable y esta base puede no tener aún esas columnas. */
@@ -11280,6 +11883,10 @@ function oportunidadToRow(o){
     productos_otro: orNull(o.productosOtro),
     semana_revision: orNull(o.semanaRev),
     secuencia_semana: esOrdenTrabajoValido(o.secSemana) ? Number(o.secSemana) : null,
+    /* Ratios (supabase/36_ratios.sql): jsonb; sin datos viaja como NULL. */
+    ratios: ratiosDeOportunidad(o),
+    /* Importe referencial (supabase/37): true o NULL (no marca cambios en el resto). */
+    importe_referencial: o.importeReferencial ? true : null,
   };
   /* Sin la columna en la base, mandarla aborta el upsert completo (ver
      columnasFaltantes): mejor subir todo lo demás que no subir nada. */
@@ -11343,6 +11950,9 @@ function rowToOportunidad(r){
     pais: Object.prototype.hasOwnProperty.call(r, 'pais') ? (r.pais || '') : undefined,
     incidencias: Object.prototype.hasOwnProperty.call(r, 'incidencias') ? (Array.isArray(r.incidencias) ? r.incidencias : []) : undefined,
     cotizaciones: Object.prototype.hasOwnProperty.call(r, 'cotizaciones') ? (Array.isArray(r.cotizaciones) ? r.cotizaciones : []) : undefined,
+    /* undefined = la base todavía no tiene la columna (36 sin correr). */
+    ratios: Object.prototype.hasOwnProperty.call(r, 'ratios') ? (r.ratios || null) : undefined,
+    importeReferencial: r.importe_referencial===true,
     productos: Object.prototype.hasOwnProperty.call(r, 'productos') ? (Array.isArray(r.productos) ? r.productos : []) : undefined,
     productosOtro: Object.prototype.hasOwnProperty.call(r, 'productos_otro') ? (r.productos_otro || '') : undefined,
     semanaRev: r.semana_revision ? String(r.semana_revision).slice(0,10) : '',
@@ -12040,6 +12650,8 @@ function fotoHistorial(o){
     prioridad:[1,2,3,4].includes(Number(o.prioridadTablero)) ? Number(o.prioridadTablero) : 3,
     fechaCliente:o.fechaComprometidaCliente||'',
     apoyos:(o.apoyos||[]).map(a=>a.area+'|'+a.responsable),
+    ratios:ratiosFotoHist(o.ratios),
+    importeRef:o.importeReferencial===true,
     tareas,
   };
 }
@@ -12173,6 +12785,13 @@ function procesarCambiosOportunidades(){
     if(antes && base.prioridad !== ahora.prioridad) ev('comercial', 'Cambio de prioridad', '', PRIORIDAD_TABLERO_LABEL[base.prioridad], PRIORIDAD_TABLERO_LABEL[ahora.prioridad]);
     if(antes && base.margen !== ahora.margen) ev('comercial', 'Cambio de margen', 'Ronda ' + ahora.ronda,
       base.margen===null ? '—' : base.margen + '%', ahora.margen===null ? '—' : ahora.margen + '%');
+    if(antes && !!base.importeRef !== ahora.importeRef) ev('comercial', ahora.importeRef ? 'Importe referencial' : 'Importe cotizado', 'Ronda ' + ahora.ronda,
+      base.importeRef ? 'Referencial' : 'Cotizado', ahora.importeRef ? 'Referencial' : 'Cotizado');
+    if(antes){
+      const cambiosRatios = ratiosCambiosHist(base.ratios, ahora.ratios);
+      if(cambiosRatios.length) ev('comercial', 'Actualización de ratios', 'Ronda ' + ahora.ronda + ' · ' + cambiosRatios.map(c=>c.label).join(', '),
+        cambiosRatios.map(c=>c.label + ': ' + c.ant).join(' · '), cambiosRatios.map(c=>c.label + ': ' + c.nue).join(' · '));
+    }
     EQUIPO_ROLES.forEach(rol=>{
       const previo = resolveNombre(rol.catalogo, base[rol.campo], base[rol.campoOtro]);
       const actual = resolveNombre(rol.catalogo, ahora[rol.campo], ahora[rol.campoOtro]);
@@ -12339,6 +12958,7 @@ function renderAll(){
   renderGantt();
   renderDetalle();
   renderDetalleEntregas();
+  if(ratiosVistaActiva()) renderRatios();
   /* Operación Colombia (maqueta) y su cruce con Perú. */
   coRenderTodo();
 }
@@ -13180,7 +13800,7 @@ function rsAvisoCardHtml(o, tipo, ent){
   return `<div class="rsw-av-card pri-${RS_COLUMNAS[rsColDe(o)].pri}" role="button" tabindex="0" onclick="${abrir}" onkeydown="if(event.key==='Enter'){event.preventDefault();${abrir};}">
     <div class="rsw-l1"><span class="rsw-cliente">${escAttr(o.cliente)}</span><span class="rsw-id">ID ${o.id}</span></div>
     <div class="rsw-proyecto" title="${escAttr(o.proyecto || '')}">${escAttr(o.proyecto || '—')}</div>
-    <div class="rsw-pie"><span class="rsw-importe">${formatMoneda(o.importe)}</span>${pie}</div>
+    <div class="rsw-pie"><span class="rsw-importe">${formatMoneda(o.importe)}${importeRefHtml(o)}</span>${pie}</div>
     ${bloq ? `<div class="rsw-motivo" title="${escAttr(textoBloqueo(bloq))}">${escAttr(motivoBloqueo(bloq))}</div>` : ''}
   </div>`;
 }
@@ -13220,23 +13840,27 @@ function rsAvisosSelect(key){
 }
 
 /* ---------- Tablero de 3 columnas ----------
-   Card ejecutiva: # secuencia → cliente / proyecto → importe → fecha cliente.
-   El detalle operativo (tareas, áreas, responsables, fechas internas) vive en
-   el modal; en la card solo quedan las señales: punto de vencido / próximo
-   (por las tareas abiertas) y fecha cliente en rojo cuando hay riesgo. */
+   Card ejecutiva: # secuencia → cliente / proyecto → importe → fecha del
+   próximo entregable (la tarea abierta con fecha más cercana; una bloqueada
+   solo si no hay otra). El detalle operativo vive en el modal; en la card solo
+   quedan las señales: punto de vencido / próximo y la fecha en rojo (vencida)
+   o ámbar (vence en 48 h). */
 function rsCardHtml(o, n, filters){
   const tareas = rsTareasPendientes(o, filters);
-  const fc = rsFechaCliente(o);
   const riesgo = rsEnRiesgo(o);
-  const hoy = todayISO();
+  const conFecha = tareas.filter(e=>e.fechaEntrega);
+  const proxEnt = conFecha.find(e=>e.estadoTarea!=='bloqueado') || conFecha[0] || null;
+  const feEstado = proxEnt ? rsTareaEstado(proxEnt) : '';
+  const feTone = feEstado==='vencida' ? ' is-danger' : (feEstado==='proxima' ? ' is-warn' : '');
+  const feTitle = proxEnt
+    ? 'Próximo entregable: ' + (proxEnt.nombre || 'Tarea') + ' · ' + (AREA_LABEL[proxEnt.area] || '') + (proxEnt.estadoTarea==='bloqueado' ? ' (bloqueada)' : '') + (feEstado==='vencida' ? ' · vencido' : '')
+    : 'Sin entregables con fecha';
   const hayVencida = tareas.some(e=>rsTareaEstado(e)==='vencida');
   const hayProxima = !hayVencida && tareas.some(e=>rsTareaEstado(e)==='proxima');
-  const fcTone = fc && (riesgo || fc < hoy) ? ' is-danger' : (fc && daysBetween(hoy, fc) <= 2 ? ' is-warn' : '');
   const bloq = rsBloqueado(o);
   const bloqT = bloq ? o.entregables.find(e=>e.estado==='pendiente' && e.estadoTarea==='bloqueado') : null;
   const cls = ' pri-' + RS_COLUMNAS[rsColDe(o)].pri + (bloq ? ' is-bloq' : '') + (hayVencida ? ' is-vencido' : (hayProxima ? ' is-proximo' : '')) + (riesgo ? ' is-riesgo' : '') + (rsUltimoMovido===o.id ? ' is-recien' : '');
   const senal = hayVencida ? 'Tiene tareas vencidas' : (hayProxima ? 'Tiene tareas que vencen en 48 h' : '');
-  const fcTitle = riesgo ? 'Riesgo: entrega interna posterior al compromiso cliente' : 'Fecha comprometida con el cliente';
   return `<div class="rsw-card${cls}" data-id="${o.id}" draggable="true" tabindex="0"
       ondragstart="rsCardDragStart(event,${o.id})" ondragend="rsCardDragEnd(event)"
       onclick="openRSDetailDrawer(${o.id})" onkeydown="if(event.key==='Enter'){event.preventDefault();openRSDetailDrawer(${o.id});}">
@@ -13245,7 +13869,7 @@ function rsCardHtml(o, n, filters){
       <div class="rsw-l1"><span class="rsw-cliente">${escAttr(o.cliente)}</span><span class="rsw-id">ID ${o.id}</span>${bloq ? `<span class="rsw-lock" title="${escAttr(bloqT ? 'Bloqueada: ' + (bloqT.nombre || 'Tarea') + ' · ' + textoBloqueo(bloqT) : 'Bloqueado: tiene una tarea bloqueada')}" aria-label="Bloqueado"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></span>` : ''}${senal ? `<span class="rsw-senal" title="${senal}" aria-label="${senal}"></span>` : ''}</div>
       <div class="rsw-proyecto" title="${escAttr(o.proyecto || '')}">${escAttr(o.proyecto || '—')}</div>
       ${bloqT ? `<div class="rsw-motivo" title="${escAttr(textoBloqueo(bloqT))}">${escAttr((bloqT.nombre || 'Tarea') + ' · ' + motivoBloqueo(bloqT))}</div>` : ''}
-      <div class="rsw-pie"><span class="rsw-importe">${formatMoneda(o.importe)}${altCotizacionesHtml(o)}</span><span class="rsw-fc${fcTone}" title="${fcTitle}"><span class="rsw-fc-k">Cliente</span>${fc ? formatFechaCorta(fc) : '—'}</span></div>
+      <div class="rsw-pie"><span class="rsw-importe">${formatMoneda(o.importe)}${importeRefHtml(o)}${altCotizacionesHtml(o)}</span><span class="rsw-fc${feTone}" title="${escAttr(feTitle)}"><span class="rsw-fc-k">Entrega</span>${proxEnt ? formatFechaCorta(proxEnt.fechaEntrega) : '—'}</span></div>
     </div>
   </div>`;
 }
@@ -14011,7 +14635,7 @@ function openRSDetailDrawer(id, entId){
 
   document.getElementById('rs-drawer-ident').innerHTML = `
     <div class="rsd-ident"><p class="rsd-cliente">${escAttr(o.cliente)}</p><p class="rsd-proyecto">${escAttr(o.proyecto || '—')}</p></div>
-    ${perfilRestringido ? '' : `<div class="rsd-importe">${formatMoneda(o.importe)}<span>USD</span>${altCotizacionesHtml(o)}</div>`}`;
+    ${perfilRestringido ? '' : `<div class="rsd-importe">${formatMoneda(o.importe)}<span>USD</span>${importeRefHtml(o)}${altCotizacionesHtml(o)}</div>`}`;
   document.getElementById('rs-drawer-tab-n').textContent = tareas.length ? String(tareas.length) : '';
   ['info','tareas'].forEach(t=>{
     const b = document.getElementById('rs-drawer-tab-' + t);
@@ -16185,7 +16809,7 @@ function renderDetalle(){
     const busqueda = ('#' + o.id + ' ' + o.id + ' ' + o.cliente + ' ' + o.proyecto).toLowerCase();
     return `<tr ${goFilaAttrs('op', o)} data-kam="${escAttr(o.kam)}" data-etapa="${o.etapa}" data-asignado-pairs="${asignadoPairsAttr}" data-pri="${pri}" data-prob="${probabilidadBucketKey(o.probabilidadCierre)}" data-anio="${goAnioCierre(o)}" data-refrig="${escAttr(goRefrigKey(o))}" data-sector="${escAttr(o.sector || 'sin-dato')}" data-zona="${escAttr(goZonaKey(o))}" data-orden-trabajo="${o.ordenTrabajo}" data-resp-actual="${areasPend.join(' ')}" data-accion-pendiente="${o.accionPendienteCliente ? '1' : '0'}" data-search="${escAttr(busqueda)}" title="${escAttr(respLabel ? 'En cancha de: ' + respLabel + (asignPairs.length ? ' — ' + asignadoText : '') : '')}">
       <td class="go-c-cli">${goCliHtml(o)}</td>
-      <td class="go-c-imp mono">${formatMoneda(o.importe)}${altCotizacionesHtml(o)}</td>
+      <td class="go-c-imp mono">${formatMoneda(o.importe)}${importeRefHtml(o)}${altCotizacionesHtml(o)}</td>
       <td class="go-c-etapa">${etapaChipHtml(o)}</td>
       <td class="go-c-prob" data-label="Probabilidad">${goProbHtml(o.probabilidadCierre)}</td>
       <td class="go-c-cierre" data-label="Cierre est.">${o.mesCierre ? formatMesCierre(o.mesCierre) : '<span class="go-nd">—</span>'}</td>
@@ -16659,7 +17283,7 @@ function entregaRowHtml(o){
   const ult = fechaCompletadoRondaActual(o);
   return `<tr ${goFilaAttrs('ent', o)}${o.proximoPaso ? ` title="${escAttr('Próximo paso: ' + o.proximoPaso)}"` : ''}>
       <td class="go-c-cli">${goCliHtml(o)}</td>
-      <td class="go-c-imp mono">${formatMoneda(o.importe)}${altCotizacionesHtml(o)}</td>
+      <td class="go-c-imp mono">${formatMoneda(o.importe)}${importeRefHtml(o)}${altCotizacionesHtml(o)}</td>
       <td class="go-c-etapa">${etapaChipHtml(o)}</td>
       <td class="go-c-prob" data-label="Probabilidad">${goProbHtml(o.probabilidadCierre)}</td>
       <td class="go-c-kam" data-label="KAM">${goKamHtml(o)}</td>
@@ -16985,7 +17609,7 @@ function goPanelCabeceraHtml(o, tipo){
       <p class="go-p-proj">${escAttr(o.proyecto) || '—'}</p>
       ${meta ? `<p class="go-p-meta">${meta}</p>` : ''}
       <div class="go-p-kpis">
-        <div class="go-p-kpi"><span>Importe</span><b class="mono">${formatMoneda(o.importe)}<small>USD</small></b>${altCotizacionesHtml(o)}</div>
+        <div class="go-p-kpi"><span>Importe</span><b class="mono">${formatMoneda(o.importe)}<small>USD</small></b>${importeRefHtml(o)}${altCotizacionesHtml(o)}</div>
         <div class="go-p-kpi"><span>Prob. cierre</span><b>${formatProbabilidadCierre(o.probabilidadCierre)}</b></div>
         <div class="go-p-kpi"><span>Cierre est.</span><b>${formatMesCierre(o.mesCierre)}</b></div>
       </div>
@@ -17288,7 +17912,7 @@ function fichaSetTab(tab){
   /* 'historial' (enlaces anteriores) = Entregables › Actividad. */
   if(tab==='historial'){ tab = 'entregables'; fichaEntSub = 'actividad'; }
   fichaTab = tab;
-  ['info','equipo','entregables'].forEach(t=>{
+  ['info','equipo','entregables','ratios'].forEach(t=>{
     const btn = document.getElementById('ficha-tab-' + t);
     const panel = document.getElementById('ficha-panel-' + t);
     const on = t===tab;
@@ -17297,6 +17921,7 @@ function fichaSetTab(tab){
     panel.hidden = !on;
   });
   if(tab==='entregables') fichaSetEntSub(fichaEntSub, true);
+  if(tab==='ratios') fichaRenderRatios();
   const body = document.querySelector('#modal-overlay .ficha-body');
   if(body) body.scrollTop = 0;
 }
@@ -17425,6 +18050,8 @@ function fichaRenderCabecera(){
   document.getElementById('ficha-kpi-importe').textContent =
     new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',minimumFractionDigits:2,maximumFractionDigits:2}).format(importe);
   document.getElementById('ficha-kpi-margen').textContent = margen==='' ? '—' : (Math.round(parseFloat(margen)*100)/100) + '%';
+  const kpiRef = document.getElementById('ficha-kpi-ref');
+  if(kpiRef) kpiRef.hidden = val('m-importe-ref')!=='1';
   if(esOperacionCO()){ const cop = parseFloat(val('m-importe-cop')) || 0; document.getElementById('ficha-kpi-cop').textContent = cop ? formatCOP(cop) : '—'; }
 
   fichaRenderPasos(val('m-etapa'));
@@ -17471,6 +18098,7 @@ function fichaPintarChips(){
   const et = document.getElementById('m-etapa');
   et.className = 'ficha-chip fx-estado-sel tone-' + (ETAPA_TONE[et.value] || 'neutral');
   fichaRenderCabecera();
+  fichaRatiosBadge();
 }
 function fichaRenderSegmentados(){
   const pri = Number(document.getElementById('m-prioridad-tablero').value) || 3;
@@ -18093,6 +18721,27 @@ function cotMargenTexto(m){ return m===null || m===undefined ? '' : (Math.round(
 let modalCotizaciones = [];
 let fichaCotAbiertas = new Set();
 function nCotAlternativas(o){ return (o && Array.isArray(o.cotizaciones) ? o.cotizaciones : []).filter(c=>!c.principal).length; }
+/* Importe referencial: se carga sin cotización y se avisa con una etiqueta
+   pequeña junto al importe (ficha, Revisión semanal, Gestión de oportunidades,
+   Ratios). Lo guarda o.importeReferencial (supabase/37_importe_referencial.sql). */
+function importeRefHtml(o){
+  return o && o.importeReferencial ? '<span class="imp-ref" title="Importe referencial: aún sin cotización">Referencial</span>' : '';
+}
+function fichaPintarImporteRef(){
+  const on = document.getElementById('m-importe-ref').value==='1';
+  const btn = document.getElementById('ficha-imp-ref');
+  btn.classList.toggle('is-on', on);
+  btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  document.getElementById('ficha-imp-ref-msg').hidden = !on;
+  document.getElementById('m-importe').classList.toggle('is-ref', on);
+}
+function fichaToggleImporteRef(){
+  if(!puedeEditarFicha()) return;
+  const inp = document.getElementById('m-importe-ref');
+  inp.value = inp.value==='1' ? '' : '1';
+  fichaPintarImporteRef();
+  fichaRenderCabecera();
+}
 function altCotizacionesHtml(o){
   const n = nCotAlternativas(o);
   if(!n) return '';
@@ -19238,6 +19887,8 @@ function fichaPrepararApertura(o){
   document.getElementById('m-proyecto').value = o ? v(o.proyecto) : '';
   document.getElementById('m-contacto').value = o ? v(o.contacto) : '';
   document.getElementById('m-importe').value = o ? (o.importe || '') : '';
+  document.getElementById('m-importe-ref').value = o && o.importeReferencial ? '1' : '';
+  fichaPintarImporteRef();
   document.getElementById('m-importe-cop').value = o && o.importeCOP ? o.importeCOP : '';
   fichaAplicarMonedaCO();
   document.getElementById('m-nofrio-eemm').value = o && o.valorNoFrioEEMM ? o.valorNoFrioEEMM : '';
@@ -19288,6 +19939,7 @@ function fichaPrepararApertura(o){
   modalFechaCliente = o ? (o.fechaComprometidaCliente || '') : '';
   document.getElementById('m-fecha-cliente').value = modalFechaCliente;
   modalIncidencias = o ? JSON.parse(JSON.stringify(o.incidencias || [])) : [];
+  fichaRatiosPreparar(o);
   incUIReset('ficha');
   estadosAlAbrirFicha = new Set(modalEntregables.map(e=>e.id + ':' + e.estadoTarea));
   fichaNuevaTarea = null;
@@ -19364,7 +20016,7 @@ function fichaConsultaPermitida(o){ return !!o && esEjecutivo() && oppEsMia(o); 
 const FICHA_NAV_PERMITIDA = '.fx-tab, .fx-ent-sub-btn, .fe-area-toggle, .modal-close, .fx-close, .modal-footer .btn-secondary, [role="tab"], summary, .ft-card, .ft-retirar-sol';
 /* Edición parcial (ejecutivo, su oportunidad): Información general y Guardar
    quedan activos; el país no (sus oportunidades son de su país). */
-const FICHA_EDICION_PARCIAL = '#ficha-panel-info *, .modal-footer-right .btn-primary';
+const FICHA_EDICION_PARCIAL = '#ficha-panel-info *, #ficha-panel-ratios *, .modal-footer-right .btn-primary';
 let fichaConsultaObs = null;
 function fichaBloquearControles(){
   const box = document.querySelector('#modal-overlay .modal-box');
@@ -19516,6 +20168,8 @@ function saveModal(confirmado){
      incompleto pide aquí lo que le falta; nada se borra. */
   const faltantes = fichaCamposFaltantes();
   if(faltantes.length){ fichaMostrarFaltantes(faltantes); return; }
+  /* Ratios: obligatorios al pasar a Negociación, Vendido o Perdido. */
+  if(!fichaRatiosValidar()) return;
   /* Cliente vinculado a la Base Maestra: el nombre exacto se vincula solo; uno
      que no existe se registra (pidiendo confirmación si se parece a otro) y el
      guardado sigue después. */
@@ -19575,6 +20229,7 @@ function saveModal(confirmado){
     contacto: document.getElementById('m-contacto').value.trim(),
     fechaInicio: document.getElementById('m-fecha-inicio').value,
     importe: parseFloat(document.getElementById('m-importe').value) || 0,
+    importeReferencial: document.getElementById('m-importe-ref').value==='1',
     /* COP solo se edita en Colombia; en Perú se conserva lo que hubiera. */
     importeCOP: esOperacionCO()
       ? (parseFloat(document.getElementById('m-importe-cop').value) || null)
@@ -19621,6 +20276,7 @@ function saveModal(confirmado){
     apoyos,
     fechaComprometidaCliente: modalFechaCliente || '',
     incidencias: JSON.parse(JSON.stringify(modalIncidencias)),
+    ratios: fichaRatiosParaGuardar(rondaVigente),
     entregables: finalEntregables,
   };
 
@@ -24289,6 +24945,7 @@ document.querySelectorAll('.tab-btn').forEach(btn=>{
     if(btn.dataset.tab === 'cronograma') requestAnimationFrame(renderGantt);
     if(btn.dataset.tab === 'gerencia'){ plnAnimar = true; renderGerencia(); }
     if(btn.dataset.tab === 'inicio') iniAlEntrar();
+    if(btn.dataset.tab === 'ratios') renderRatios();
     renderKPIs();
     hideGlobalTooltip();
   });
